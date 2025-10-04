@@ -8,12 +8,12 @@ import static luvml.C.*;
 import static luvml.T.text;
 //import static luvml.A.*;
 import luvml.o.HtmlRenderer;
+import static luvs.CssRule.rule;
 
 // LuvS CSS DSL factories
 import static luvs.P.*; // Properties
 import static luvs.S.*; // Selectors
 import static luvs.V.*; // Values
-import static luvs.Css.*; // Core factories
 
 public class SampleCssUsage {
 

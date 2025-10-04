@@ -3,11 +3,11 @@ package luvs;
 import static luvml.E.*;
 import static luvml.C.*;
 import static luvml.T.text;
+import luvml.element.BlockRawTextElement;
 import static luvs.Selector.selector;
 import static luvs.HtmlTag.*;
 import static luvs.P.*;
 import static luvs.V.*;
-import static luvs.Css.style;
 import luvml.o.HtmlRenderer;
 
 /**
@@ -23,7 +23,7 @@ public enum SampleCssRules implements CssClass {
     // ========== All CSS rules defined together ==========
     // Clean separation: names above, rules here
 
-    public static Style appStyle() {
+    public static BlockRawTextElement appStyle() {
         return style(
             // Basic class rules
             center.____(
@@ -77,14 +77,11 @@ public enum SampleCssRules implements CssClass {
 
     // ========== Demo usage ==========
     public static void main(String[] a) {
-
-        // All CSS rules in one place
-        var appStyle = appStyle();
-
         // Build HTML using type-safe enum class names
         var html = html(
             head(
-                luvml.E.style(appStyle.toString())
+                // css rules in one place
+                appStyle()
             ),
             body(
                 div(

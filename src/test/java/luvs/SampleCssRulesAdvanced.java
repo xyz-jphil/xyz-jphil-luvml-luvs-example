@@ -2,12 +2,13 @@ package luvs;
 
 import static luvml.E.*;
 import static luvml.C.*;
+import luvml.E;
 import static luvml.T.text;
+import luvml.element.BlockRawTextElement;
 import static luvs.Selector.selector;
 import static luvs.HtmlTag.*;
 import static luvs.P.*;
 import static luvs.V.*;  // Single import for ALL CSS functions and type-safe values!
-import static luvs.Css.style;
 import static luvs.SampleCssRulesAdvanced.Styles.*;
 
 import luvml.o.HtmlRenderer;
@@ -41,7 +42,7 @@ public class SampleCssRulesAdvanced {
         animated_box;
     }
 
-    public static Style advancedAppStyle() {
+    public static BlockRawTextElement advancedAppStyle() {
         return style(
             // === CSS Variables ===
             selector(":root").____(
@@ -144,7 +145,7 @@ public class SampleCssRulesAdvanced {
 
         var html = html(
             head(
-                luvml.E.style(appStyle.toString())
+                appStyle
             ),
             body(
                 div(
