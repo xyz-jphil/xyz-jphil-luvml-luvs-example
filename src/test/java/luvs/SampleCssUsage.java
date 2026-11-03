@@ -1,80 +1,52 @@
-    package luvs;
+package luvs;
 
-// LuvML Element and Attribute factories
-import static luvml.A.class_;
-import static luvml.A.href;
+import static luvml.A.*;
 import static luvml.E.*;
-import static luvml.C.*;    
-import static luvml.T.text;
-//import static luvml.A.*;
-import luvml.o.HtmlRenderer;
-import static luvs.CssRule.rule;
+import static luvs.CssRules.*;
+import static luvs.HtmlTag.*;
+import static luvs.P.*;
+import static luvs.Selector.*;
+import static luvs.V.*;
+import static luvs.SampleCls.*;
 
-// LuvS CSS DSL factories
-import static luvs.P.*; // Properties
-import static luvs.S.*; // Selectors
-import static luvs.V.*; // Values
+import luvml.o.HtmlRenderer;
 
 public class SampleCssUsage {
 
     public static void main(String[] args) {
-        
-        // Define CSS rules using the new, more expressive DSL
-        var myStyles = style(
-            rule(
-                tag("body"),
+
+        var myStyles = rules(
+            body.____(
                 font_family("Arial", "sans-serif"),
                 margin(ZERO),
                 padding(ZERO),
-                background_color("#f0f0f0")
-            ),
-            rule(
-                cls("container"),
+                background_color("#f0f0f0")),
+            container.____(
                 width(percent(80)),
-                margin(px(20), AUTO), // Mix units and keywords
+                margin(px(20), AUTO),
                 padding(px(20)),
-                border(px(1), "solid", "#ccc"),
-                background_color("white")
-            ),
-            // Use combinators for more complex selectors
-            rule(
-                descendant(cls("container"), tag("h1")),
-                color("#333")
-            ),
-            // Group multiple selectors
-            rule(
-                grouping(hover(tag("a")), focus(tag("a"))),
+                border(px(1), SOLID, "#ccc"),
+                background_color("white")),
+            container.descendant(h1).____(color("#333")),
+            selector(grouping(a.hover(), a.focus())).____(
                 color("red"),
-                text_decoration("underline")
-            )
-        );
+                text_decoration("underline")));
 
-        // Build the HTML document using luvml
         var document = html(
             head(
                 title("LuvS CSS DSL Demo"),
-                style(myStyles.toString())
-            ),
+                style(myStyles)),
             body(
                 div(
-                    class_("container"),
-                    h1("Welcome to the Revised LuvS CSS DSL!"),
+                    class_(container),
+                    h1("Welcome to the LuvS CSS DSL!"),
                     p(
-                        // Inline styles kind of much cleaner
-                        styleAttr(
-                           color("green"),
-                           font_weight("bold"),
-                           padding(em(0.5))
-                        ),
-                        text("This paragraph has type-safe inline styles.") // currently luvml doesn't allow luvs style mixing of string and xml/html fragments frag_i
-                    ),
-                    p(text("This is a link: "), a(href("#")), text("Hover or focus me!"))
-                )
-            )
-        );
+                        styleAttr(color("green"), font_weight("bold"), padding(em(0.5))),
+                        "This paragraph has type-safe inline styles."),
+                    p("This is a link: ", a(href("#"), "Hover or focus me!")))));
 
-        // Render the final HTML
-        String renderedHtml = HtmlRenderer.asFormattedString(document);
-        System.out.println(renderedHtml);
+        System.out.println(HtmlRenderer.asFormattedString(document));
     }
 }
+
+enum SampleCls implements CssClass { container }

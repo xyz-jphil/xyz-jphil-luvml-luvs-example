@@ -3,7 +3,6 @@ package luvs;
 import static luvml.E.*;
 import static luvml.C.*;
 import luvml.E;
-import static luvml.T.text;
 import luvml.element.BlockRawTextElement;
 import static luvs.Selector.selector;
 import static luvs.HtmlTag.*;
@@ -78,7 +77,7 @@ public class SampleCssRulesAdvanced {
                 height(percent(100)),
                 // Gradient with type-safe angle
                 background(linearGradientWithAngle(deg(45), RED, GREEN, BLUE)),
-                P.opacity(0.3)
+                opacity(0.3)
             ),
 
             // === Chainable Transforms ===

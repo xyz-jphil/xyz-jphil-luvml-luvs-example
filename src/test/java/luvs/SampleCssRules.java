@@ -2,7 +2,6 @@ package luvs;
 
 import static luvml.E.*;
 import static luvml.C.*;
-import static luvml.T.text;
 import luvml.element.BlockRawTextElement;
 import static luvs.Selector.selector;
 import static luvs.HtmlTag.*;
